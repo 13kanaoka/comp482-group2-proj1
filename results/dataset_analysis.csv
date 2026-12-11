@@ -1,0 +1,6 @@
+Dataset,Original Bytes,Unique Bytes,Original Bits,Fixed-Length Bits,Huffman Bits,Huffman Payload Bytes,Savings vs Original (%),Savings vs Fixed-Length (%)
+udhr.txt,10623,58,84984,63738,46160,5770,45.68,27.58
+constitution.txt,43863,76,350904,307041,195155,24395,44.39,36.44
+difflib.py,86246,93,689968,603722,387640,48455,43.82,35.79
+alice29.txt,152089,74,1216712,1064623,701502,87688,42.34,34.11
+asyoulik.txt,125179,68,1001432,876253,606448,75806,39.44,30.79
