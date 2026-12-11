@@ -1,0 +1,6 @@
+Dataset,Original Bytes,Compressed Bytes,Compression Ratio,Storage Saved (%),Compression Time (ms),Decompression Time (ms),Decompressed Bytes,Identical,GZIP Bytes,GZIP Savings (%)
+udhr.txt,10623,6034,0.568,43.2,2.946,9.758,10623,True,3802,64.21
+constitution.txt,43863,24659,0.5622,43.78,12.314,47.833,43863,True,12431,71.66
+difflib.py,86246,48719,0.5649,43.51,22.191,80.577,86246,True,23831,72.37
+alice29.txt,152089,87952,0.5783,42.17,38.281,144.352,152089,True,54182,64.37
+asyoulik.txt,125179,76070,0.6077,39.23,31.905,123.202,125179,True,48790,61.02

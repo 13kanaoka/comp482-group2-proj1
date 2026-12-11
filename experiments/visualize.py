@@ -90,3 +90,113 @@ plt.savefig("results/graphs/compression_savings.png")
 plt.close()
 
 print("Graphs saved to results/graphs/")
+
+#---------
+
+# Read final benchmark results
+original_bytes = []
+compressed_bytes = []
+compression_times = []
+decompression_times = []
+huffman_savings = []
+gzip_savings = []
+datasets = []
+
+with open("results/benchmark_results.csv", "r") as file:
+    reader = csv.DictReader(file)
+
+    for row in reader:
+        datasets.append(row["Dataset"])
+        original_bytes.append(int(row["Original Bytes"]))
+        compressed_bytes.append(int(row["Compressed Bytes"]))
+        compression_times.append(float(row["Compression Time (ms)"]))
+        decompression_times.append(float(row["Decompression Time (ms)"]))
+        huffman_savings.append(float(row["Storage Saved (%)"]))
+        gzip_savings.append(float(row["GZIP Savings (%)"]))
+
+
+x = range(len(datasets))
+
+
+# Graph 3: Actual compression size
+plt.figure(figsize=(10, 6))
+
+plt.bar(
+    [i - 0.2 for i in x],
+    original_bytes,
+    width=0.4,
+    label="Original"
+)
+
+plt.bar(
+    [i + 0.2 for i in x],
+    compressed_bytes,
+    width=0.4,
+    label="Huffman"
+)
+
+plt.xticks(x, datasets)
+plt.xlabel("Dataset")
+plt.ylabel("File size (bytes)")
+plt.title("Actual Compression Size Comparison")
+plt.legend()
+plt.tight_layout()
+
+plt.savefig("results/graphs/actual_compression.png")
+plt.close()
+
+
+# Graph 4: Runtime performance
+plt.figure(figsize=(10, 6))
+
+plt.scatter(
+    original_bytes,
+    compression_times,
+    label="Compression"
+)
+
+plt.scatter(
+    original_bytes,
+    decompression_times,
+    label="Decompression"
+)
+
+plt.xlabel("Original file size (bytes)")
+plt.ylabel("Average execution time (ms)")
+plt.title("Runtime Performance")
+plt.legend()
+plt.tight_layout()
+
+plt.savefig("results/graphs/runtime_performance.png")
+plt.close()
+
+
+# Graph 5: GZIP comparison
+plt.figure(figsize=(10, 6))
+
+plt.bar(
+    [i - 0.2 for i in x],
+    huffman_savings,
+    width=0.4,
+    label="Huffman"
+)
+
+plt.bar(
+    [i + 0.2 for i in x],
+    gzip_savings,
+    width=0.4,
+    label="GZIP"
+)
+
+plt.xticks(x, datasets)
+plt.xlabel("Dataset")
+plt.ylabel("Storage saved (%)")
+plt.title("Huffman vs. GZIP Compression")
+plt.legend()
+plt.tight_layout()
+
+plt.savefig("results/graphs/gzip_comparison.png")
+plt.close()
+
+print("Final graphs saved to results/graphs/")
+
